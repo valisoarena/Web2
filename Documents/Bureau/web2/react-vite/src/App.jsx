@@ -15,6 +15,7 @@ async function fetchPokemons() {
 
 function App() {
   const [pokemons, setPokemons] = useState([]);
+  const [search, setSearch] = useState("");
 
   useEffect(() => {
     const loadData = async () => {
@@ -24,9 +25,18 @@ function App() {
     loadData();
   }, []);
 
+  const handleSearchChange = (e) => {
+    setSearch(e.target.value);
+  };
+
+  // On filtre la liste selon ce qui est tapé dans la barre de recherche
+  const filteredPokemons = pokemons.filter((pokemon) =>
+    pokemon.name.toLowerCase().includes(search.toLowerCase())
+  );
+
   const pokemonCards = [];
-  for (let i = 0; i < pokemons.length; i++) {
-    const pokemon = pokemons[i];
+  for (let i = 0; i < filteredPokemons.length; i++) {
+    const pokemon = filteredPokemons[i];
     const id = pokemon.id;
     const paddedId = `#${String(id).padStart(3, "0")}`;
     const imgUrl = `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/${id}.png`;
@@ -44,6 +54,14 @@ function App() {
     <div className="pokedex-container">
       <h1>Pokédex</h1>
       <p>The first 100 pokemons, straight from PokéAPI.</p>
+
+      <input
+        type="text"
+        placeholder="Rechercher un pokémon..."
+        value={search}
+        onChange={handleSearchChange}
+        className="search-input"
+      />
 
       <div className="pokedex-grid">
         {pokemonCards}
